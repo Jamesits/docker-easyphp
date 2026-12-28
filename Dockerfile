@@ -26,6 +26,11 @@ RUN set -x \
 	&& docker-php-ext-install bcmath bz2 curl exif gd gettext gmp intl ldap mbstring mysqli pdo pdo_mysql pdo_pgsql pcntl soap sockets zip \
 	&& docker-php-ext-enable imagick
 
+# install composer
+# renovate: datasource=github-releases packageName=composer/composer
+ARG COMPOSER_VERSION=2.11.4
+ADD --chown=0:0 --chmod=755 https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar /usr/local/bin/composer
+
 COPY --chown=0:0 rootfs_overrides/. /
 
 VOLUME /var/www/html
